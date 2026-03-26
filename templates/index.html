@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <span class="badge">✓ Authenticated</span>
+  <h1>Hello, {{ user }}!</h1>
+  <p class="subtitle">You are signed in via SAML single sign-on.</p>
+
+  <div class="divider"></div>
+
+  <table class="attr-table">
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for key, values in attrs.items() %}
+      <tr>
+        <td>{{ key }}</td>
+        <td>{{ values | join(', ') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+  <a href="/logout" class="btn btn-outline">Sign out</a>
+{% endblock %}

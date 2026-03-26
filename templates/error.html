@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Something went wrong</h1>
+  <p class="subtitle">The SAML flow could not be completed.</p>
+  <div class="error-box">
+    <strong>{{ errors }}</strong>
+    {% if reason %}<p style="margin-top:8px; opacity:0.8;">{{ reason }}</p>{% endif %}
+  </div>
+  <a href="/" class="btn btn-outline">Go home</a>
+{% endblock %}

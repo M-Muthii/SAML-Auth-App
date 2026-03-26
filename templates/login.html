@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome back</h1>
+  <p class="subtitle">Sign in using your organisation's identity provider via SAML 2.0.</p>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <a href="/login" class="btn btn-primary">Login with SAML</a>
+{% endblock %}
